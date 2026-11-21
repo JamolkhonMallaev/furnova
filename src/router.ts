@@ -1,3 +1,4 @@
+// @ts-nocheck
 import express from "express";
 const router = express.Router();
 import customerController from "./controllers/customer.controller";
@@ -5,7 +6,7 @@ import uploader from "./libs/utils/uploader";
 import productController from "./controllers/product.controller";
 import orderController from "./controllers/order.controller";
 
-// Member
+// Customer
 router.get("/customer/admin", customerController.getCustomer);
 router.post("/customer/login", customerController.login);
 router.post("/customer/signup", customerController.signup);

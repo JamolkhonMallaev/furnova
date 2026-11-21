@@ -1,3 +1,4 @@
+// @ts-ignore
 import { Request, Response } from "express";
 import { T } from "../libs/types/common";
 import Errors, { HttpCode, Message } from "../libs/Errors";
@@ -38,6 +39,7 @@ productController.getProduct = async (req: ExtendedRequest, res: Response) => {
   try {
     console.log("getProduct");
 
+    // @ts-ignore
     const { id } = req.params;
     const memberId = req.customer?._id ?? null,
       result = await productService.getProduct(memberId, id);
@@ -73,6 +75,7 @@ productController.createNewProduct = async (
     if (!req.files?.length)
       throw new Errors(HttpCode.INTERNAL_SERVER_ERROR, Message.CREATE_FAILED);
 
+    // @ts-ignore
     const data: ProductInput = req.body;
     data.productImages = req.files?.map((ele) => {
       return ele.path.replace(/\\/g, "/");

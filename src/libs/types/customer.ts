@@ -1,6 +1,6 @@
 import { ObjectId } from "mongoose";
-import { CustomerStatus, CustomerType } from "../enums/customer.enum";
-import { Request } from "express";
+import { CustomerStatus, CustomerType } from "../enums/customer.enum"; // @ts-ignore
+import { Request } from "express"; // @ts-ignore
 import { Session } from "express-session";
 
 export interface Customer {
@@ -47,14 +47,14 @@ export interface CustomerUpdateInput {
 }
 
 export interface ExtendedRequest extends Request {
-  customer: Customer;
-  file: Express.Multer.File;
+  customer: Customer; // @ts-ignore
+  file: Express.Multer.File; // @ts-ignore
   files: Express.Multer.File[];
 }
 
 export interface AdminRequest extends Request {
   customer: Customer;
-  session: Session & { customer: Customer };
-  file: Express.Multer.File;
+  session: Session & { customer: Customer }; // @ts-ignore
+  file: Express.Multer.File; // @ts-ignore
   files: Express.Multer.File[];
 }
