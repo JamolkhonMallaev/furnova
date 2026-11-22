@@ -1,78 +1,92 @@
-console.log("Products frontend javascript file");
+console.log("FURNOVA Products frontend javascript file");
 
-$(function() {
-    $(".product-collection").on("change", () => {
-        const selectedValue = $(".product-collection").val();
+$(function () {
+  // Toggle New Product Form Drawer
+  $("#process-btn").on("click", () => {
+    $(".dish-container").slideDown(350);
+    $("#process-btn").fadeOut(150);
+  });
 
-        if(selectedValue === 'DRINK') {
-            $("#product-collection").hide();
-            $("#product-volume").show();
-        }else {
-            $("#product-volume").hide();
-            $("#product-collection").show();
-        }
+  $("#cancel-btn").on("click", () => {
+    $(".dish-container").slideUp(250, () => {
+      $("#process-btn").fadeIn(150);
     });
+  });
 
-    $("#process-btn").on("click", () => {
-        $(".dish-container").slideToggle(500);
-        $("#process-btn").css("display", "none");
+  // Live Catalog Table Search Filter
+  $("#catalog-search-input").on("keyup", function () {
+    const query = $(this).val().toLowerCase().trim();
+    $("#furnova-products-table tbody tr.product-row").each(function () {
+      const rowText = $(this).text().toLowerCase();
+      $(this).toggle(rowText.indexOf(query) > -1);
     });
+  });
 
-    $("#cancel-btn").on("click", () => {
-        $(".dish-container").slideToggle(100);
-        $("#process-btn").css("display", "flex");
-    });
+  // AJAX Status Update + Pill Color Sync
+  $(".new-product-status").on("change", async function (e) {
+    const id = e.target.id;
+    const $select = $(this);
+    const productStatus = $select.val();
 
-    $(".new-product-status").on("change", async function(e) {
-        const id = e.target.id;
-        const productStatus = $(`#${id}.new-product-status`).val();
-
-        try {
-            const response = await axios.post(`/admin/product/${id}`, { productStatus: productStatus });
-            const result = response.data;
-            if(result.data) {
-                console.log("Product has been updated!");
-                $(".new-product-status").blur();
-            } else alert("Product update failed!");
-        } catch(err) {
-            console.error(err);
-            alert("Product update failed!")
-        }
-    });
+    try {
+      const response = await axios.post(`/admin/product/${id}`, {
+        productStatus: productStatus,
+      });
+      const result = response.data;
+      if (result.data) {
+        console.log("Furniture item status updated!");
+        $select
+          .removeClass("status-PAUSE status-PROCESS status-DELETE")
+          .addClass(`status-${productStatus}`);
+        $select.blur();
+      } else {
+        alert("Product update failed!");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Product update failed!");
+    }
+  });
 });
 
 function validateForm() {
-    const productName = $(".product-name").val();
-    const productPrice = $(".product-price").val();
-    const productLeftCount = $(".product-left-count").val();
-    const productCollection = $(".product-collection").val();
-    const productDesc = $(".product-desc").val();
-    const productStatus = $(".product-status").val();
-    
+  const productName = $(".product-name").val().trim();
+  const productPrice = $(".product-price").val().trim();
+  const productLeftCount = $(".product-left-count").val().trim();
+  const productCollection = $(".product-collection").val();
+  const productDesc = $(".product-desc").val().trim();
+  const productStatus = $(".product-status").val();
 
-    if(productName === "" || productPrice === "" || productLeftCount === "" || productCollection === "" || productDesc === "" || productStatus === "") {
-        alert("Please, insert all details!");
-        return false;
-    } else return true;
+  if (
+    productName === "" ||
+    productPrice === "" ||
+    productLeftCount === "" ||
+    productCollection === "" ||
+    productDesc === "" ||
+    productStatus === ""
+  ) {
+    alert("Please complete all required furniture details!");
+    return false;
+  }
+  return true;
 }
 
 function previewFileHandler(input, order) {
-    const imgClassName = input.className;
-    console.log("input", input);
+  const file = input.files && input.files[0];
+  if (!file) return;
 
-    const file = $(`.${imgClassName}`).get(0).files[0];
-    const fileType = file["type"];
-    const validImageType = ["image/jpg", "image/jpeg", "image/png"];
+  const validImageType = ["image/jpg", "image/jpeg", "image/png", "image/webp"];
+  if (!validImageType.includes(file.type)) {
+    alert("Please insert only .jpg, .jpeg, .png, or .webp images!");
+    input.value = "";
+    return;
+  }
 
-    if(!validImageType.includes(fileType)) {
-        alert("Please, insert only jpg, jpeg and png!")
-    } else {
-        if(file) {
-            const reader = new FileReader();
-            reader.onload = function() {
-                $(`#image-section-${order}`).attr("src", reader.result);
-            }
-            reader.readAsDataURL(file);
-        }
-    }
+  const reader = new FileReader();
+  reader.onload = function () {
+    $(`#image-section-${order}`)
+      .attr("src", reader.result)
+      .addClass("has-preview");
+  };
+  reader.readAsDataURL(file);
 }

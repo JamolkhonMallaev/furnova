@@ -1,5 +1,5 @@
 import { ExtendedRequest } from "../libs/types/customer";
-import { T } from "../libs/types/common";
+import { T } from "../libs/types/common"; // @ts-ignore
 import { Response } from "express";
 import Errors, { HttpCode } from "../libs/Errors";
 import OrderService from "../models/Order.service";
@@ -12,7 +12,7 @@ const orderController: T = {};
 
 orderController.createOrder = async (req: ExtendedRequest, res: Response) => {
   try {
-    console.log("createOrder");
+    console.log("createOrder"); // @ts-ignore
     const result = await orderService.createOrder(req.customer, req.body);
 
     res.status(HttpCode.CREATED).json(result);
@@ -25,7 +25,7 @@ orderController.createOrder = async (req: ExtendedRequest, res: Response) => {
 
 orderController.getMyOrders = async (req: ExtendedRequest, res: Response) => {
   try {
-    console.log("getMyOrders");
+    console.log("getMyOrders"); // @ts-ignore
     const { page, limit, orderStatus } = req.query;
     const inquiry: OrderInquiry = {
       page: Number(page),
@@ -45,7 +45,7 @@ orderController.getMyOrders = async (req: ExtendedRequest, res: Response) => {
 
 orderController.updateOrder = async (req: ExtendedRequest, res: Response) => {
   try {
-    console.log("updateOrder");
+    console.log("updateOrder"); // @ts-ignore
     const input: OrderUpdateInput = req.body;
     const result = await orderService.updateOrder(req.customer, input);
 

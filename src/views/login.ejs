@@ -1,45 +1,252 @@
 <%- include('includes/header') %>
 
-<link rel="stylesheet" type="text/css" href="/css/login.css" />
+<style>
+  .auth-split-wrapper {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 5%;
+  }
+
+  .auth-split-card {
+    width: 100%;
+    max-width: 1040px;
+    background: var(--surface-white);
+    border: 1px solid var(--border-hairline);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(30, 30, 30, 0.06);
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    overflow: hidden;
+  }
+
+  .auth-editorial-pane {
+    position: relative;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(24, 21, 18, 0.22) 0%,
+        rgba(24, 21, 18, 0.48) 55%,
+        rgba(24, 21, 18, 0.84) 100%
+      ),
+      url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85"),
+      url("/uploads/products/0a16dc3a-1ebc-4e85-b4c4-0ec49c6d37d2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 540px;
+  }
+
+  .auth-editorial-badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 7px 15px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-charcoal);
+  }
+
+  .auth-editorial-quote {
+    margin-top: auto;
+  }
+
+  .auth-editorial-quote h2 {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+    margin: 0 0 12px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .auth-editorial-quote p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .auth-form-pane {
+    padding: 52px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .auth-form-pane h1 {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--text-charcoal);
+    margin: 0 0 8px;
+  }
+
+  .auth-form-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  .auth-field {
+    margin-bottom: 20px;
+  }
+
+  .auth-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .auth-field input {
+    width: 100%;
+    height: 50px;
+    padding: 0 16px;
+    background: var(--bg-alabaster);
+    border: 1px solid var(--border-hairline);
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--text-charcoal);
+    outline: none;
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .auth-field input:focus {
+    background: var(--surface-white);
+    border-color: var(--accent-terracotta);
+  }
+
+  .auth-submit-btn {
+    width: 100%;
+    height: 52px;
+    margin-top: 8px;
+    background: var(--accent-terracotta);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(200, 109, 81, 0.25);
+    transition: all 0.2s ease;
+  }
+
+  .auth-submit-btn:hover {
+    background: var(--accent-terracotta-hover);
+    transform: translateY(-1px);
+  }
+
+  .auth-switch-text {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .auth-switch-text a {
+    color: var(--accent-terracotta);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (max-width: 840px) {
+    .auth-split-card {
+      grid-template-columns: 1fr;
+    }
+    .auth-editorial-pane {
+      display: none;
+    }
+    .auth-form-pane {
+      padding: 36px 28px;
+    }
+  }
+</style>
 
 <body>
-  <form class="login-container" action="/admin/login" METHOD="POST">
-    <div class="login-frame">
-      <div class="login-top">
-        <span>Enter</span>
-        <div>Go back <a href="/admin" style="color: #6440fb">Home</a></div>
-        <p>
-          Not registered yet?
-          <a href="/admin/signup" style="color: #6440fb">Signup</a>
-        </p>
+  <!-- Global Header -->
+  <nav class="furnova-navbar">
+    <a class="furnova-brand" href="/admin">
+      FURNOVA<span class="furnova-brand-dot"></span>
+    </a>
+    <ul class="furnova-nav-links">
+      <li><a class="nav-link-item" href="/admin">Home</a></li>
+      <li><a class="nav-link-item" href="/admin/signup">Signup</a></li>
+      <li><a class="nav-link-item active" href="/admin/login">Login</a></li>
+    </ul>
+  </nav>
+
+  <main class="auth-split-wrapper">
+    <form class="auth-split-card" action="/admin/login" method="POST">
+      <!-- Left Editorial Showroom Photo -->
+      <div class="auth-editorial-pane">
+        <span class="auth-editorial-badge">Showroom Management</span>
+        <div class="auth-editorial-quote">
+          <h2>Crafted spaces begin with curated details.</h2>
+          <p>
+            Access the FURNOVA administrative console to manage bespoke
+            collections, monitor showroom stock, and oversee client accounts.
+          </p>
+        </div>
       </div>
-      <div class="login-input-frame">
-        <div class="login-input-container">
-          <label>Admin *</label>
+
+      <!-- Right Login Form -->
+      <div class="auth-form-pane">
+        <h1>Admin Portal Login</h1>
+        <p class="auth-form-subtitle">
+          Sign in with your administrator credentials
+        </p>
+
+        <div class="auth-field">
+          <label>Admin Username *</label>
           <input
             type="text"
             name="name"
             class="member-nick"
-            placeholder="Username"
-            value=""
+            placeholder="Enter admin username"
             required
           />
         </div>
-        <div class="login-input-container">
+
+        <div class="auth-field">
           <label>Password *</label>
           <input
             type="password"
             name="password"
             class="member-password"
-            placeholder="Password"
-            value=""
+            placeholder="••••••••"
             required
           />
         </div>
+
+        <button class="auth-submit-btn" name="login" type="submit">
+          Sign In
+        </button>
+
+        <div class="auth-switch-text">
+          Don&rsquo;t have an admin account?
+          <a href="/admin/signup">Create an account</a>
+        </div>
       </div>
-      <button class="login-btn btn" name="login" type="submit">Login</button>
-    </div>
-  </form>
+    </form>
+  </main>
 </body>
 
 <%- include('includes/footer') %>

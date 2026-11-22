@@ -1,111 +1,374 @@
 <%- include('includes/header') %>
 
-<link rel="stylesheet" type="text/css" href="/css/signup.css" />
+<style>
+  .signup-split-wrapper {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 5%;
+  }
+
+  .signup-split-card {
+    width: 100%;
+    max-width: 1100px;
+    background: var(--surface-white);
+    border: 1px solid var(--border-hairline);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(30, 30, 30, 0.06);
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    overflow: hidden;
+  }
+
+  .signup-editorial-pane {
+    position: relative;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(24, 21, 18, 0.22) 0%,
+        rgba(24, 21, 18, 0.48) 55%,
+        rgba(24, 21, 18, 0.84) 100%
+      ),
+      url("https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=85"),
+      url("/uploads/products/84fe11b6-231a-4a9b-a330-4891fc024563.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .signup-editorial-badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 7px 15px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-charcoal);
+  }
+
+  .signup-editorial-copy h2 {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+    margin: 0 0 12px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .signup-editorial-copy p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .signup-form-pane {
+    padding: 44px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .signup-form-pane h1 {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--text-charcoal);
+    margin: 0 0 6px;
+  }
+
+  .signup-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 26px;
+  }
+
+  .signup-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .auth-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 7px;
+  }
+
+  .auth-field input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    background: var(--bg-alabaster);
+    border: 1px solid var(--border-hairline);
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--text-charcoal);
+    outline: none;
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .auth-field input:focus {
+    background: var(--surface-white);
+    border-color: var(--accent-terracotta);
+  }
+
+  .avatar-upload-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px;
+    background: var(--bg-alabaster);
+    border: 1px dashed #cfcbc2;
+    border-radius: 14px;
+    margin: 8px 0 22px;
+  }
+
+  .upload-img-frame {
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid var(--border-hairline);
+    background: var(--surface-white);
+    flex-shrink: 0;
+  }
+
+  .file-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .upload-name {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--border-hairline);
+    border-radius: 8px;
+    background: var(--surface-white);
+    font-size: 13px;
+    color: var(--text-muted);
+    width: 170px;
+  }
+
+  .file-input-label {
+    height: 36px;
+    padding: 0 14px;
+    background: var(--text-charcoal);
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .upload-hidden {
+    display: none;
+  }
+
+  .auth-submit-btn {
+    width: 100%;
+    height: 50px;
+    background: var(--accent-terracotta);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(200, 109, 81, 0.25);
+    transition: all 0.2s ease;
+  }
+
+  .auth-submit-btn:hover {
+    background: var(--accent-terracotta-hover);
+    transform: translateY(-1px);
+  }
+
+  .auth-switch-text {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .auth-switch-text a {
+    color: var(--accent-terracotta);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (max-width: 880px) {
+    .signup-split-card {
+      grid-template-columns: 1fr;
+    }
+    .signup-editorial-pane {
+      display: none;
+    }
+    .signup-form-pane {
+      padding: 32px 24px;
+    }
+    .signup-grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 
 <body>
-  <div class="signup-container">
+  <!-- Global Header -->
+  <nav class="furnova-navbar">
+    <a class="furnova-brand" href="/admin">
+      FURNOVA<span class="furnova-brand-dot"></span>
+    </a>
+    <ul class="furnova-nav-links">
+      <li><a class="nav-link-item" href="/admin">Home</a></li>
+      <li><a class="nav-link-item active" href="/admin/signup">Signup</a></li>
+      <li><a class="nav-link-item" href="/admin/login">Login</a></li>
+    </ul>
+  </nav>
+
+  <main class="signup-split-wrapper">
     <form
+      class="signup-split-card"
       onsubmit="return validateSignupForm();"
       action="/admin/signup"
       method="POST"
       enctype="multipart/form-data"
     >
-      <div class="signup-frame" style="width: 650px">
-        <div class="signup-top">
-          <span>Signup</span>
-          <div>Go back <a href="/admin" style="color: #6440fb">Home</a></div>
+      <!-- Left Editorial Showroom Photo -->
+      <div class="signup-editorial-pane">
+        <span class="signup-editorial-badge">FURNOVA Studio</span>
+        <div class="signup-editorial-copy">
+          <h2>Establish your showroom command center.</h2>
           <p>
-            Already signed up?
-            <a href="/admin/login" style="color: #6440fb">Login</a>
+            Register an administrator profile to curate modern furniture
+            collections, manage inventory pricing, and supervise client
+            accounts.
           </p>
         </div>
+      </div>
 
-        <div class="sign-input-frame" style="justify-content: space-between">
-          <div class="sign-up-frame">
-            <label>Restaurant *</label>
+      <!-- Right Form Pane -->
+      <div class="signup-form-pane">
+        <h1>Create Admin Account</h1>
+        <p class="signup-subtitle">Complete your showroom credentials below</p>
+
+        <div class="signup-grid-2">
+          <div class="auth-field">
+            <label>Admin / Store Name *</label>
             <input
               type="text"
               name="name"
               class="member-nick"
-              placeholder="Username"
-              value=""
+              placeholder="e.g., Furnova Seoul"
             />
           </div>
-          <div class="sign-up-frame">
-            <label>Phone *</label>
+          <div class="auth-field">
+            <label>Phone Number *</label>
             <input
               type="text"
               name="phone"
               class="member-phone"
-              placeholder="Phone"
-              value=""
+              placeholder="+82 10-0000-0000"
             />
           </div>
         </div>
-        <div class="sign-input-frame" style="justify-content: space-between">
-          <div class="sign-up-frame">
+
+        <div class="signup-grid-2">
+          <div class="auth-field">
             <label>Password *</label>
             <input
               type="password"
               name="password"
               class="member-password"
-              placeholder="Password"
-              value=""
+              placeholder="Create password"
             />
           </div>
-          <div class="sign-up-frame">
-            <label>Repeat password *</label>
+          <div class="auth-field">
+            <label>Confirm Password *</label>
             <input
               type="password"
               name="confirmPassword"
               class="confirm-password"
               placeholder="Repeat password"
-              value=""
             />
           </div>
         </div>
 
-        <div class="signup-input-frame">
-          <div class="media-frame">
-            <img class="upload-img-frame" src="/img/default.jpeg" />
-            <div class="upload-container">
-              <span class="media-text">Product image</span>
-              <div
-                class="file-box bs3-primary preview-image"
-                style="margin-top: 25px; display: flex"
-              >
-                <input
-                  class="upload-name"
-                  value="Choose image"
-                  disabled="disabled"
-                />
-                <label for="input-file" class="file-input-label"
-                  >Upload Image</label
-                >
-                <input
-                  type="file"
-                  id="input-file"
-                  class="upload-hidden form-control-file member-image"
-                  name="image"
-                />
-              </div>
-              <p class="thumbnail-desc">
-                Please upload restaurant image.<br />
-                Attention only:.jpg, .jpeg, or .png. <br />
-                formats allowed!
-              </p>
+        <div class="avatar-upload-card">
+          <img
+            class="upload-img-frame"
+            src="/img/default.jpeg"
+            alt="Showroom Avatar"
+          />
+          <div>
+            <div
+              style="
+                font-size: 13px;
+                font-weight: 700;
+                color: var(--text-charcoal);
+              "
+            >
+              Showroom Profile Photo *
+            </div>
+            <div class="file-box">
+              <input
+                class="upload-name"
+                value="Choose image..."
+                disabled="disabled"
+              />
+              <label for="input-file" class="file-input-label">Browse</label>
+              <input
+                type="file"
+                id="input-file"
+                class="upload-hidden member-image"
+                name="image"
+                accept="image/png, image/jpeg, image/jpg"
+              />
+            </div>
+            <div
+              style="font-size: 11px; color: var(--text-muted); margin-top: 6px"
+            >
+              Accepted formats: .jpg, .jpeg, .png
             </div>
           </div>
         </div>
 
         <input name="customerType" value="ADMIN" hidden />
 
-        <button class="signup-btn btn" name="signup" type="submit">
-          Signup
+        <button class="auth-submit-btn" name="signup" type="submit">
+          Register Admin Account
         </button>
+
+        <div class="auth-switch-text">
+          Already have an account? <a href="/admin/login">Sign In</a>
+        </div>
       </div>
     </form>
-  </div>
+  </main>
 
   <script type="text/javascript" src="/js/signup.js"></script>
 </body>

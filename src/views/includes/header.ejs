@@ -1,12 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Burak</title>
+    <title>FURNOVA | Architectural Furniture Admin</title>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <link rel="icon" type="image/png" href="/img/favicon.png" />
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
@@ -15,11 +22,147 @@
     />
     <link rel="stylesheet" type="text/css" href="/css/main.css" />
 
-    <script
-      src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-      integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-      crossorigin="anonymous"
-    ></script>
+    <style>
+      :root {
+        --bg-alabaster: #F8F7F4;
+        --surface-white: #FFFFFF;
+        --surface-muted: #F2EFE9;
+        --border-hairline: #E5E2DC;
+        --text-charcoal: #1E1E1E;
+        --text-muted: #6E6A63;
+        --accent-terracotta: #C86D51;
+        --accent-terracotta-hover: #B35C41;
+        --sage-bg: #E6F0EC;
+        --sage-text: #2D6A4F;
+        --sand-bg: #FDF3E7;
+        --sand-text: #B06000;
+        --rose-bg: #FBE9E7;
+        --rose-text: #C62828;
+        --font-serif: 'Cormorant Garamond', Georgia, serif;
+        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background-color: var(--bg-alabaster) !important;
+        color: var(--text-charcoal);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Shared Global Navigation Bar */
+      .furnova-navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        height: 74px;
+        background: rgba(248, 247, 244, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-hairline);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5%;
+      }
+
+      .furnova-brand {
+        font-family: var(--font-serif);
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--text-charcoal) !important;
+        text-decoration: none !important;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .furnova-brand-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: var(--accent-terracotta);
+        display: inline-block;
+      }
+
+      .furnova-nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .furnova-nav-links .nav-link-item {
+        position: relative;
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        color: var(--text-muted) !important;
+        text-decoration: none !important;
+        padding: 8px 2px;
+        transition: color 0.2s ease;
+        cursor: pointer;
+      }
+
+      .furnova-nav-links .nav-link-item:hover {
+        color: var(--text-charcoal) !important;
+      }
+
+      .furnova-nav-links .nav-link-item.active {
+        color: var(--text-charcoal) !important;
+        font-weight: 600;
+      }
+
+      .furnova-nav-links .nav-link-item.active::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: var(--accent-terracotta);
+        border-radius: 2px;
+      }
+
+      .furnova-nav-logout {
+        color: var(--accent-terracotta) !important;
+        font-weight: 600 !important;
+      }
+
+      .furnova-nav-logout:hover {
+        color: var(--accent-terracotta-hover) !important;
+      }
+
+      @media (max-width: 768px) {
+        .furnova-navbar {
+          padding: 0 20px;
+          height: 64px;
+        }
+        .furnova-brand {
+          font-size: 22px;
+        }
+        .furnova-nav-links {
+          gap: 16px;
+        }
+        .furnova-nav-links .nav-link-item {
+          font-size: 13px;
+        }
+      }
+    </style>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script
       src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
       integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
@@ -30,8 +173,6 @@
       integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
       crossorigin="anonymous"
     ></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
     <script src="/js/main.js"></script>
   </head>
-</html>
