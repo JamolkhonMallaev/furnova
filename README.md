@@ -1,152 +1,146 @@
-# Furniture Store — Backend
+### Overview
 
-A backend application for a modern furniture e-commerce platform built with Node.js, Express, TypeScript, and MongoDB. The application provides APIs for managing customers, products, orders, payments, reviews, and other e-commerce operations.
+**FURNOVA** combines a RESTful customer API with an editorial, Scandinavian-inspired **Administrative Console** (`SSR` via EJS). Designed for bespoke furniture showrooms, the admin panel enables store managers to inspect 3D furniture models in real time, curate product catalogs, track inventory levels, and oversee client accounts.
+
+## Key Features
+
+### Administrative Console (`/admin`)
+
+* **Interactive 3D Showroom (`Three.js`):** Real-time WebGL viewport on the dashboard featuring `OrbitControls`, soft studio lighting, interactive upholstery color swatches (*Ivory*, *Terracotta*, *Sage*), and showroom KPIs.
+
+* **Furniture Catalog Management (`/admin/product/all`):**
+
+  * Create, inspect, and update furniture items with multi-image uploads (up to 5 studio angles per piece).
+
+  * Manage pricing, dimensions/volume, remaining stock counts, and lifecycle status (`PAUSE`, `PROCESS`, `DELETE`).
+
+  * Live search filtering across catalog collections.
+
+* **Customer Directory (`/admin/user/all`):** Monitor registered clients, search by name or phone number, and toggle account status (`ACTIVE`, `BLOCKED`, `DELETED`).
+
+* **Session-Based Authentication:** Secure admin registration (`/admin/signup`) and login (`/admin/login`) backed by `express-session` and `connect-mongodb-session`.
+
+### Customer & Storefront REST API (`/`)
+
+* **Authentication & Profiles:** JWT cookie-based authentication, profile updates, and avatar uploads.
+
+* **Catalog Browsing:** Filtered product queries, detailed item views, and view-count tracking.
+
+* **Order Processing:** Full order creation, status updates, and order history retrieval.
 
 ## Tech Stack
 
-- **Runtime:** Node.js
-- **Framework:** Express.js
-- **Language:** TypeScript
-- **Database:** MongoDB
-- **ODM:** Mongoose
-- **Architecture:** MVC Pattern
+| Layer | Technologies | 
+| ----- | ----- | 
+| **Backend Runtime** | Node.js, Express.js, TypeScript | 
+| **Database & ODM** | MongoDB, Mongoose | 
+| **Templating & UI** | EJS, Custom CSS Design System (`#F8F7F4` Alabaster & `#C86D51` Terracotta), Three.js | 
+| **Auth & Security** | `bcryptjs`, `jsonwebtoken`, `express-session`, `cookie-parser` | 
+| **File Uploads** | `multer` with `uuid` naming (`/uploads/products`, `/uploads/customers`) | 
 
-## Project Structure
+## Project Architecture
 
-```text
-FURNITURE-STORE/
-├── src/
-│   ├── controllers/
-│   │   ├── customer.controller.ts
-│   │   ├── product.controller.ts
-│   │   ├── category.controller.ts
-│   │   ├── order.controller.ts
-│   │   ├── payment.controller.ts
-│   │   └── review.controller.ts
-│   ├── services/
-│   │   ├── customer.service.ts
-│   │   ├── product.service.ts
-│   │   ├── order.service.ts
-│   │   └── payment.service.ts
-│   ├── models/
-│   │   ├── Customer.model.ts
-│   │   ├── Product.model.ts
-│   │   ├── Category.model.ts
-│   │   ├── Brand.model.ts
-│   │   ├── Order.model.ts
-│   │   ├── OrderItem.model.ts
-│   │   └── Review.model.ts
-│   ├── routes/
-│   │   ├── customer.route.ts
-│   │   ├── product.route.ts
-│   │   ├── order.route.ts
-│   │   └── review.route.ts
-│   ├── middleware/
-│   ├── libs/
-│   ├── app.ts
-│   └── server.ts
-├── uploads/
-├── .env
-├── package.json
-├── package-lock.json
-└── tsconfig.json
 ```
+furnova/
+├── src/
+│   ├── controllers/        # Route handlers (admin, customer, product, order)
+│   ├── libs/
+│   │   ├── enums/          # Status, category, and role enumerations
+│   │   ├── types/          # TypeScript interfaces & DTOs
+│   │   └── utils/          # Multer file uploader configuration
+│   ├── models/             # Business logic & Mongoose service layers
+│   ├── public/
+│   │   ├── css/            # Modular stylesheets
+│   │   ├── img/            # Brand icons & fallback assets
+│   │   └── js/             # Client-side scripts (Three.js stage, AJAX status updates)
+│   ├── schema/             # Mongoose database schemas (Customer, Product, Order, View)
+│   ├── views/              # EJS templates (home, products, users, login, signup)
+│   ├── app.ts              # Express app configuration & middleware
+│   ├── router.ts           # Customer REST API routes
+│   ├── router-admin.ts     # Admin SSR & AJAX routes
+│   └── server.ts           # Database connection & HTTP server entry point
+├── uploads/                # Uploaded product & customer media
+├── .env                    # Environment configuration
+├── package.json
+└── tsconfig.json
 
-*The structure above is a suggested organization and should be adjusted to match the actual project.*
-
-## Architecture
-
-- **Controllers** — Handle incoming HTTP requests, validate input, and return appropriate responses.
-- **Services** — Implement business logic and database operations.
-- **Models / Schemas** — Define MongoDB document structures using Mongoose.
-- **Routes** — Organize API endpoints for different application modules.
-- **Middleware** — Handle authentication, authorization, and request processing.
-- **Libs** — Contain shared utilities and reusable configurations.
-- **Uploads** — Store uploaded product images and other media files.
-
-## Core Features
-
-- **Customer Management** — Customer registration, authentication, and profile management.
-- **Product Management** — Create, update, delete, and retrieve furniture products.
-- **Category Management** — Organize products into different furniture categories.
-- **Brand Management** — Manage furniture brands and their associated products.
-- **Order Management** — Process customer orders and track order statuses.
-- **Payment Management** — Manage payment records and transaction statuses.
-- **Review System** — Allow customers to rate and review products.
-- **Product Interactions** — Track product views, likes, and customer engagement.
-- **Session Management** — Manage customer authentication sessions.
-
-## Database Structure
-
-The application uses MongoDB with Mongoose to manage the following collections:
-
-| Collection | Description |
-|---|---|
-| Customers | Customer accounts and profiles |
-| Products | Furniture product information |
-| Categories | Product categories |
-| Brands | Furniture brands |
-| Orders | Customer order records |
-| OrderItems | Individual products within orders |
-| Reviews | Product ratings and feedback |
-| Payments | Payment records |
-| Views | Product viewing activity |
-| Likes | Customer likes |
-| Follows | Customer follow relationships |
-| Sessions | Authentication sessions |
+```
 
 ## Getting Started
 
-### 1. Clone the repository
+### Prerequisites
 
-```bash
-git clone https://github.com/jamolkhon06/furnova.git
-cd furniture-store
+* **Node.js** (`v18+` recommended)
+
+* **MongoDB** (Local instance or MongoDB Atlas URI)
+
+### 1. Clone & Install Dependencies
+
 ```
-
-### 2. Install dependencies
-
-```bash
+git clone https://github.com/your-username/furnova.git
+cd furnova
 npm install
+
 ```
 
-### 3. Configure environment variables
+### 2. Configure Environment Variables
 
-Create a `.env` file in the root directory.
+Create a `.env` file in the root directory and configure the following variables:
 
-```env
-PORT=your_port
-MONGO_URI=your_mongodb_connection_string
-SECRET_KEY=your_secret_key
+```
+PORT=3003
+MONGO_URL=mongodb+srv://<username>:<password>@cluster.mongodb.net/furnova
+SESSION_SECRET=your_super_secret_session_key
+SECRET_TOKEN=your_jwt_secret_key
+
 ```
 
-*Make sure the variable names match your application's configuration.*
+### 3. Run the Application
 
-### 4. Run the application
+```
+# Development mode (with hot-reload via nodemon & ts-node)
+npm run start:dev
 
-Check `package.json` for the available scripts.
+# Production build & start
+npm run build
+npm run start:prod
 
-```bash
-npm run dev
 ```
 
-Use the appropriate development or production script configured in your project.
+Once running, access the interfaces at:
 
-## Development
+* **Admin Panel:** `http://localhost:3003/admin`
 
-The project uses TypeScript for type safety and follows a modular MVC architecture. Separating controllers, services, models, and routes helps maintain clean code, scalability, and easier application maintenance.
+* **Customer API:** `http://localhost:3003/`
 
-## Security
+## API & Admin Route Overview
 
-- Keep `.env` and database credentials private.
-- Never commit secrets or production credentials to GitHub.
-- Use password hashing for customer authentication.
-- Implement authentication and authorization middleware.
-- Validate incoming requests before database operations.
-- Configure `.gitignore` to exclude sensitive files and unnecessary dependencies.
+### Admin Panel Routes (`/admin`)
+
+| Method | Endpoint | Description | 
+| ----- | ----- | ----- | 
+| `GET` | `/admin` | 3D Showroom Dashboard & Overview | 
+| `GET` / `POST` | `/admin/login` | Admin portal authentication | 
+| `GET` / `POST` | `/admin/signup` | Register new showroom administrator | 
+| `GET` | `/admin/logout` | Destroy admin session | 
+| `GET` | `/admin/product/all` | View all furniture items & creation drawer | 
+| `POST` | `/admin/product/create` | Upload new furniture piece (up to 5 images) | 
+| `POST` | `/admin/product/:id` | Update product status or details | 
+| `GET` | `/admin/user/all` | View registered users list | 
+| `POST` | `/admin/user/edit` | Update customer account status | 
+
+### Customer REST Routes (`/`)
+
+| Method | Endpoint | Description | 
+| ----- | ----- | ----- | 
+| `POST` | `/customer/signup` | Register a new customer account | 
+| `POST` | `/customer/login` | Customer login (issues JWT cookie) | 
+| `GET` | `/customer/detail` | Retrieve authenticated customer profile | 
+| `GET` | `/product/all` | Query filtered/paginated furniture catalog | 
+| `GET` | `/product/:id` | Retrieve single product details & log view | 
+| `POST` | `/order/create` | Submit a new furniture order | 
+| `GET` | `/order/all` | List customer order history | 
 
 ## License
 
-This project is licensed under the [MIT License](https://opensource.org/license/mit/).
-
-You are free to use, modify, distribute, and contribute to this project under the terms of the MIT License.
+This project is licensed under the **MIT License**. See the `LICENSE` file for details.
