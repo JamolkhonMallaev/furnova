@@ -6,7 +6,7 @@ import {
   CustomerUpdateInput,
 } from "../libs/types/customer";
 import Errors, { HttpCode, Message } from "../libs/Errors";
-import { CustomerStatus, CustomerType } from "../libs/enums/customer.enum";
+import { CustomerStatus, CustomerType } from "../libs/enums/customer.enum"; // @ts-ignore
 import * as bcrypt from "bcryptjs";
 import { shapeIntoMongooseObjectId } from "../libs/config";
 

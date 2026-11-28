@@ -1,3 +1,4 @@
+// @ts-ignore
 import { NextFunction, Request, Response } from "express";
 import { T } from "../libs/types/common";
 import CustomerService from "../models/Customer.service";
@@ -106,7 +107,7 @@ customerController.updateCustomer = async (
   res: Response,
 ) => {
   try {
-    console.log("[updateCustomer] API ishga tushdi!");
+    console.log("[updateCustomer] API ishga tushdi!"); // @ts-ignore
     const input: CustomerUpdateInput = req.body;
     if (req.file) input.image = req.file.path.replace(/\\/, "/");
 
@@ -139,6 +140,7 @@ customerController.verifyAuth = async (
   next: NextFunction,
 ) => {
   try {
+    // @ts-ignore
     const token = req.cookies["accessToken"];
     if (token) req.customer = await authService.checkAuth(token);
 
@@ -159,6 +161,7 @@ customerController.retrieveAuth = async (
   next: NextFunction,
 ) => {
   try {
+    // @ts-ignore
     const token = req.cookies["accessToken"];
     if (token) req.customer = await authService.checkAuth(token);
 

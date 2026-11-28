@@ -14,7 +14,7 @@ const productController: T = {};
 /* SPA */
 productController.getProducts = async (req: Request, res: Response) => {
   try {
-    console.log("getProducts");
+    console.log("[getProducts] API ishga tushdi!");
     const { page, limit, order, productCollection, search } = req.query;
     const inquiry: ProductInquiry = {
       order: String(order),
@@ -37,7 +37,7 @@ productController.getProducts = async (req: Request, res: Response) => {
 
 productController.getProduct = async (req: ExtendedRequest, res: Response) => {
   try {
-    console.log("getProduct");
+    console.log("[getProduct] API ishga tushdi!");
 
     // @ts-ignore
     const { id } = req.params;
@@ -55,12 +55,12 @@ productController.getProduct = async (req: ExtendedRequest, res: Response) => {
 /* BSSR */
 productController.getAllProducts = async (req: Request, res: Response) => {
   try {
-    console.log("Get All Products Page");
+    console.log("[getAllProducts] API ishga tushdi!");
     const data = await productService.getAllProducts();
 
     res.render("products", { products: data });
   } catch (err) {
-    console.error("Error, get all products", err);
+    console.error("Error, getAllProducts", err);
     if (err instanceof Errors) res.status(err.code).json(err);
     else res.status(Errors.standart.code).json(Errors.standart);
   }
@@ -71,7 +71,7 @@ productController.createNewProduct = async (
   res: Response,
 ) => {
   try {
-    console.log("Create New Product Page");
+    console.log("[createNewProduct] API ishga tushdi!");
     if (!req.files?.length)
       throw new Errors(HttpCode.INTERNAL_SERVER_ERROR, Message.CREATE_FAILED);
 
@@ -86,7 +86,7 @@ productController.createNewProduct = async (
       `<script>alert("Successful creation"); window.location.replace('/admin/product/all')</script>`,
     );
   } catch (err) {
-    console.error("Error, create new product", err);
+    console.error("Error, createNewProduct", err);
     const message =
       err instanceof Errors ? err.message : Message.SOMETHING_WENT_WRONG;
     res.send(
@@ -97,14 +97,14 @@ productController.createNewProduct = async (
 
 productController.updateChosenProduct = async (req: Request, res: Response) => {
   try {
-    console.log("Update chosen Product Page");
+    console.log("[updateChosenProduct] API ishga tushdi!");
     const id = req.params.id;
 
     const result = await productService.updateChosenProduct(id, req.body);
 
     res.status(HttpCode.OK).json({ data: result });
   } catch (err) {
-    console.error("Error, update chosen product", err);
+    console.error("Error, updateChosenProduct", err);
     if (err instanceof Errors) res.status(err.code).json(err);
     else res.status(Errors.standart.code).json(Errors.standart);
   }

@@ -12,7 +12,7 @@ const orderController: T = {};
 
 orderController.createOrder = async (req: ExtendedRequest, res: Response) => {
   try {
-    console.log("createOrder"); // @ts-ignore
+    console.log("[createOrder] API ishga tushdi!"); // @ts-ignore
     const result = await orderService.createOrder(req.customer, req.body);
 
     res.status(HttpCode.CREATED).json(result);
@@ -25,7 +25,7 @@ orderController.createOrder = async (req: ExtendedRequest, res: Response) => {
 
 orderController.getMyOrders = async (req: ExtendedRequest, res: Response) => {
   try {
-    console.log("getMyOrders"); // @ts-ignore
+    console.log("[getMyOrders] API ishga tushdi!"); // @ts-ignore
     const { page, limit, orderStatus } = req.query;
     const inquiry: OrderInquiry = {
       page: Number(page),
@@ -45,7 +45,7 @@ orderController.getMyOrders = async (req: ExtendedRequest, res: Response) => {
 
 orderController.updateOrder = async (req: ExtendedRequest, res: Response) => {
   try {
-    console.log("updateOrder"); // @ts-ignore
+    console.log("[updateOrder] API ishga tushdi!"); // @ts-ignore
     const input: OrderUpdateInput = req.body;
     const result = await orderService.updateOrder(req.customer, input);
 

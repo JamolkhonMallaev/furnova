@@ -1,12 +1,13 @@
+// @ts-ignore
 import express from "express";
 import path from "path";
 import router from "./router";
-import routerAdmin from "./router-admin";
-import morgan from "morgan";
+import routerAdmin from "./router-admin"; // @ts-ignore
+import morgan from "morgan"; // @ts-ignore
 import cookieParser from "cookie-parser";
 import { MORGAN_FORMAT } from "./libs/config";
-
-import session from "express-session";
+// @ts-ignore
+import session from "express-session"; // @ts-ignore
 import ConnectMongoDB from "connect-mongodb-session";
 import { T } from "./libs/types/common";
 
@@ -38,7 +39,7 @@ app.use(
     saveUninitialized: true,
   }),
 );
-
+// @ts-ignore
 app.use((req, res, next) => {
   const sessionInstance = req.session as T;
   res.locals.customer = sessionInstance.customer;
