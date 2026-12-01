@@ -9,7 +9,8 @@ import { MORGAN_FORMAT } from "./libs/config";
 // @ts-ignore
 import session from "express-session"; // @ts-ignore
 import ConnectMongoDB from "connect-mongodb-session";
-import { T } from "./libs/types/common";
+import { T } from "./libs/types/common"; // @ts-ignore
+import cors from "cors";
 
 const MongoDBStore = ConnectMongoDB(session);
 
@@ -24,6 +25,12 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use("/uploads", express.static("./uploads"));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use(
+  cors({
+    credentials: true,
+    origin: true,
+  }),
+);
 app.use(cookieParser());
 app.use(morgan(MORGAN_FORMAT));
 
